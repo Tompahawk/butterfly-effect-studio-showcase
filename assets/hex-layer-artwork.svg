@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 440" role="img" aria-label="Butterfly Effect Studio: independent flat hexagonal ground tiles beneath modular building, crop and unit sprites">
+<defs>
+  <linearGradient id="bg" x2="1" y2="1"><stop stop-color="#f7fbff"/><stop offset="1" stop-color="#edf4f7"/></linearGradient>
+  <filter id="shadow" x="-30%" y="-50%" width="160%" height="200%"><feDropShadow dx="0" dy="7" stdDeviation="8" flood-color="#153653" flood-opacity="0.16"/></filter>
+  <pattern id="fine" width="8" height="8" patternUnits="userSpaceOnUse"><circle cx="1" cy="1" r=".65" fill="#618a7f" opacity=".22"/></pattern>
+</defs>
+<rect width="1200" height="440" rx="22" fill="url(#bg)"/>
+<text x="52" y="59" font-family="Arial,sans-serif" font-size="14" font-weight="700" fill="#227e91" letter-spacing="2">THE GRAPHICS PRINCIPLE</text>
+<text x="52" y="99" font-family="Arial,sans-serif" font-size="33" font-weight="700" fill="#182b43">One grid. Independent sprites.</text>
+<text x="52" y="133" font-family="Arial,sans-serif" font-size="16" fill="#526779">Fixed 2D hex backgrounds + transparent object graphics</text>
+<text x="52" y="157" font-family="Arial,sans-serif" font-size="16" fill="#526779">One spritesheet per tile type, with ranked frames.</text>
+<!-- consistent, pointy-top 2D hex layer, with flat 2D hex textured surfaces -->
+<g filter="url(#shadow)" stroke-linejoin="round" stroke-width="3">
+  <path d="M 678,248 l 73,-42 73,42 0,84 -73,42 -73,-42 z" fill="#c8dbae" stroke="#8baa7d"/>
+  <path d="M 825,248 l 73,-42 73,42 0,84 -73,42 -73,-42 z" fill="#d6c9a7" stroke="#af9e77"/>
+  <path d="M 972,248 l 73,-42 73,42 0,84 -73,42 -73,-42 z" fill="#bacbd9" stroke="#839bad"/>
+  <path d="M 751,122 l 73,-42 73,42 0,84 -73,42 -73,-42 z" fill="#d7ddb5" stroke="#9caa77"/>
+  <path d="M 898,122 l 73,-42 73,42 0,84 -73,42 -73,-42 z" fill="#bcd6c5" stroke="#7fa795"/>
+  <path d="M 825,374 l 73,-42 73,42 0,84 -73,42 -73,-42 z" fill="#c2d0bd" stroke="#8ea389" transform="translate(0,-43)"/>
+</g>
+<!-- subtle 2d texture still on flat hex -->
+<g fill="url(#fine)"><path d="M 678,248 l 73,-42 73,42 0,84 -73,42 -73,-42 z"/><path d="M 825,248 l 73,-42 73,42 0,84 -73,42 -73,-42 z"/></g>
+<!-- building on independent alpha layer, x around 824 y 170-310 -->
+<g stroke="#576c77" stroke-width="2.6" stroke-linejoin="round">
+  <path d="M 768,240 L 826,206 L 886,240 L 825,275 Z" fill="#93465a"/>
+  <path d="M 768,240 L 768,303 L 825,336 L 825,275 Z" fill="#f7f3e9"/>
+  <path d="M 825,275 L 886,240 L 886,303 L 825,336 Z" fill="#d4dfe0"/>
+  <path d="M 768,240 L 826,166 L 886,240 L 825,275 Z" fill="#a14f60"/>
+  <path d="M 794,291 L 811,301 L 811,318 L 794,308 Z" fill="#81afc3"/>
+  <path d="M 844,303 L 863,292 L 863,311 L 844,322 Z" fill="#6c9fb8"/>
+  <path d="M 866,255 L 880,247 L 880,266 L 866,274 Z" fill="#6c9fb8"/>
+</g>
+<!-- farming crop above dedicated tile -->
+<g stroke-linecap="round" stroke-width="4" fill="none">
+  <path d="M 972,277 V226 M 990,291 V242 M 1008,275 V227 M 1026,300 V248 M 1045,278 V235" stroke="#8b9b57"/>
+  <path d="M 960,257 q 14,-25 20,0 M 979,262 q 10,-21 20,0 M 997,260 q 11,-25 22,0 M 1016,267 q 11,-23 22,0 M 1033,259 q 11,-25 22,0" stroke="#e9b85e" stroke-width="7"/>
+</g>
+<!-- unit on another hex -->
+<g transform="translate(970,120)" stroke="#3d677d" stroke-width="2"><ellipse cx="0" cy="62" rx="29" ry="10" fill="#4d8195" opacity=".2" stroke="none"/><path d="M -17,20 L 0,11 L 18,20 L 13,46 L -13,46 Z" fill="#6b9fca"/><circle cy="5" r="14" fill="#f6d8b6"/><path d="M -15,0 Q 0,-28 15,0 Z" fill="#4b749b"/><path d="M 19,11 L 33,0" stroke="#6f8190" stroke-width="5"/></g>
+<g font-family="Arial,sans-serif" font-size="15" fill="#50667b">
+<path d="M 596 280 H 659" stroke="#7593a2" stroke-width="2" stroke-dasharray="4 5"/>
+<text x="52" y="248" font-weight="700" fill="#264a62">Art stays outside the Studio</text>
+<text x="52" y="275">Blockbench / Blender / pixel art</text>
+<text x="52" y="306">↓  numbered transparent PNG frames</text>
+<text x="52" y="337">↓  optional spritesheet builder</text>
+<text x="52" y="368">↓  finished assets → map renderer</text>
+</g>
+<text x="1040" y="414" fill="#748898" text-anchor="end" font-size="12" font-family="Arial,sans-serif">Illustrative schematic · not a Studio screenshot</text>
+</svg>
