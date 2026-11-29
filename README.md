@@ -1,87 +1,106 @@
 # 🦋 Butterfly Effect Studio
 
-**Create worlds where every change matters.**
+### Build games, not just one game.
 
-Butterfly Effect Studio is an independent, evolving authoring environment for hex-based strategy games. The goal is to make **a capable game-creation tool and a small collection of beautiful, playable games**—with game logic, scenes, assets, testing and standalone delivery kept clearly separated.
+**A lightweight, data-driven creation environment for hex-tile games.**
 
-![Illustration of fixed 2D hex ground tiles and independently rendered object sprites](assets/hex-layer-artwork.svg)
+Butterfly Effect Studio is a Python-based authoring tool for designing scenes, combining reusable tiles, editing rank-based interactions, and testing how local changes reshape an entire map. It is **not a farming game, a city builder, or a battlefield game**: those are examples of what can be built using the same core ideas.
 
-> **Project status:** Active development; not a finished product or public software release. Illustrations in this public showcase are **schematic/concept art**, not screenshots or production-ready sprites. Source code and playable builds are not published here.
+![Story Editor design preview featuring original Butterfly Effect sprite assets](images/story-editor-preview.png)
 
-## Explore
+*Story Editor design preview using the project's own sprite assets. This is an illustrative UI mockup, not a screenshot of a fully finished product.*
 
-- [What we're building](#what-were-building)
-- [Game worlds](#game-worlds)
-- [How to get involved](#how-to-get-involved)
-- [What collaboration offers today](#what-collaboration-offers-today)
-- [Project boundaries](#project-boundaries)
-- [Contribution process and safeguards](CONTRIBUTING.md)
-- [Detailed opportunities and expectations](COLLABORATE.md)
-- [Project status and repository information](ABOUT.md)
-- [Technical Game Development Guide](#technical-game-development-guide)
+## The idea
 
-## What we're building
+**Small local changes can have larger consequences.**
 
-| Studio responsibility | Approach |
+Each tile has up to six ranks. Its current rank can influence neighboring tile groups, triggering upgrades, downgrades, or chains of changes. Rules are expressed in editable tile definitions rather than hard-coded separately for each game genre.
+
+The emphasis is on:
+
+- **Simple inputs:** scene layouts, text-based tile definitions, JSON settings, and PNG spritesheets.
+- **Reusable rules:** rank interactions and adjacency effects shared across game variants.
+- **Fast experimentation:** edit a scene, try a placement, inspect the result, repeat.
+- **Creative flexibility:** mix tiles and visual assets without forcing them into one predetermined genre.
+- **Safe iteration:** invalid or cyclic state changes are rejected rather than corrupting a stable scene.
+
+## Meet the Studio
+
+| Workspace | What it does |
 | --- | --- |
-| Project and story authoring | Organize games, scenes, objectives, tile definitions and rules |
-| Scene editing | Edit hex maps, ground/object layers and placement constraints |
-| Simulation and testing | Rank-based Butterfly Effect interactions, positional effects and playtesting |
-| Graphics integration | Use externally authored spritesheets; the Studio renders maps, **not tile artwork** |
-| Game export | Bundle selected game content separately from the Studio |
+| **Project / Story** | Organize scenes and edit their setup, narrative, goals, and transitions. |
+| **Scene Editor** | Edit hex maps, tile definitions, graphics assignments, and reusable tile sets. |
+| **Test Game** | Experiment with a scene in an isolated copy, without modifying the source scene. |
+| **Validate / Web Export** | Validate projects and package a separate web-oriented artifact. |
 
-**Core principle:** One engine operation, many game interpretations. Tile ranks and neighboring effects drive a shared interaction model; individual games supply their own data and rule sets.
+The Story Editor is evolving toward a clearer workflow for **scene order → starting conditions → gameplay mode → goals → next scene**. Budget, progression, fixed-sequence, and random-sequence builder modes are part of this direction; their runtime behavior is **not yet complete**.
 
-The current Python-based Studio uses PySide6 and includes project/story workflows, map editing, game testing and an initial standalone web-export skeleton. The web export currently serves a game catalog and metadata; **a fully playable browser runtime is future work**. Earlier C++ engine work exists as historical context, not a promise of a separate current public C++ development track.
+## One mechanic, different kinds of games
 
-### Game worlds
+A tile can make several neighboring groups stronger or weaker, with different effects activating at different ranks. For example, a library might benefit nearby schools, temples, and universities; a railway might support industry and logistics. These are **configurable rule examples**, not separate engines.
 
-Original concept illustrations (not current playable screenshots). The hero illustration above reflects the current graphical principle: a fixed 2D hex background with independently rendered object sprites:
+The same approach can be explored through different prototypes:
 
-| Nature | Farming | Battlefield |
-| --- | --- | --- |
-| ![Nature concept](assets/nature-concept.jpg) | ![Farming concept](assets/farming-concept.jpg) | ![Battlefield concept](assets/battlefield-concept.jpg) |
-| Ecological tile interactions | Crops, adjacency and production | Unit movement and positional bonuses |
+- **Nature:** local ecosystem interactions and evolving terrain.
+- **Farming:** crops, growth, irrigation, and adjacency choices.
+- **City Builder:** urban planning and score based on the *current tile formation*, rather than accumulated points.
+- **Battlefield:** unit positioning and rank-driven tactical effects.
 
-Other internal development variants include City Builder, Warlord and Default. None of these examples should be understood as a released standalone game.
+These are **example directions**, not four finished commercial games. Their role is to demonstrate the flexibility of the Studio.
 
-## Technical Game Development Guide
+## A small, understandable architecture
 
-For developers interested in understanding and extending the private Studio source code, we provide a consolidated **Technical Game Development Guide** (English). It documents the actual Python/PySide6 implementation baseline, Studio workspaces, data/scene formats, Butterfly Effect algorithm and worked road-cycle, Farming and Battlefield examples, graphics pipeline and rendering order, tests, and the Docker/web-export concept.
+![Architecture: Python Studio, data files, engine, and independent export](images/architecture.svg)
 
-**Download:** [Technical Game Development Guide — complete ZIP (Markdown, diagrams, examples)](downloads/Technical_Game_Development_Guide.zip)  
-**Read online:** [Technical Game Development Guide (Markdown)](docs/TECHNICAL_GAME_DEVELOPMENT_GUIDE.md)  
-**PDF edition:** [Technical Game Development Guide (PDF)](downloads/Technical_Game_Development_Guide.pdf)
+The current project uses:
 
-The guide is provided for technical evaluation and contributor onboarding. It **does not include** the private Studio source code, grant source-repository access, or grant a software license. Access to the private development repository is subject to a separate agreement.
+- **Python + PySide6** for the desktop Studio.
+- **Text/DAT and JSON** for scenes, tile definitions, and metadata.
+- A **Python rank engine** for rule evaluation.
+- **2D PNG spritesheets** for graphics; no real-time 3D engine is required.
+- A **separate Python/HTML web-export template**. The current exported browser package exposes metadata; it is **not yet a fully playable web game**.
 
-## How to get involved
+A first-person *sprite-based* exploration view is also being prototyped. Its purpose is to offer another view of the same game state, not to turn the project into a 3D engine.
 
-We welcome conversations in four areas:
+## Art is optional; rules are not
 
-1. **Graphics and visual production** — design original tile art, buildings, units, UI and consistent rank-state spritesheets. Artists may use Blockbench, Blender, pixel-art software or any suitable workflow. The Studio consumes completed assets, not working art files.
-2. **Game content, balancing and game development** — create rules, scenarios, missions, tile combinations, tests and polished games using the Studio's data-driven model.
-3. **Studio engineering** — improve the Python/PySide6 authoring experience, test infrastructure, map rendering, standalone-game export and future web gameplay runtime.
-4. **Promotion, marketing and project management** — communicate the project, gather feedback, coordinate development, find artists and collaborators, and develop future partnerships.
+Tiles should remain usable when dedicated artwork is incomplete. The intended graphics behavior is simple: **render available assets, fall back to an existing sprite frame when needed, and report missing artwork without blocking gameplay**. Rendering choices must not change tile ranks, movement rules, or other gameplay semantics.
 
-Find practical examples and expectations in **[COLLABORATE.md](COLLABORATE.md)**. An initial message, portfolio, feedback or small scoped idea is welcome; no long-term commitment is presumed.
+Artists can create sprite frames in their preferred tools. The independent Sprite Builder combines numbered PNG frames with a shared hex background into a spritesheet suitable for the Studio.
 
-## What collaboration offers today
+## Project status
 
-My present ambition is to build a **tool for developing visually appealing games** and use it to create **a few beautiful games**. The project currently has **no settled monetization plan, commercial launch schedule or business strategy**.
+**Active prototype / work in progress — November 2026.**
 
-I am open to discussing **a share of revenue if the project is eventually commercialized**, reflecting documented participation and the nature of each contribution. **This is a possibility for future negotiation, not an automatic entitlement, fixed percentage, promise of payment, equity grant or binding offer.** Any rights, compensation or future share require a separate written agreement before they can be relied upon. There may never be revenue.
+| Area | Status |
+| --- | --- |
+| Python desktop Studio and scene authoring | Implemented, actively evolving |
+| Reusable tile library and rank-based effects | Implemented |
+| Isolated Test Game environment | Implemented |
+| City Builder's richer adjacency interactions | Implemented in the prototype tile set |
+| Redesigned Story Editor | Initial UI iteration |
+| Sprite-based first-person exploration | Experimental |
+| Budget / progression / sequence gameplay rules | Planned / being developed |
+| Browser-playable exported games | Planned; current export is metadata-oriented |
 
-Selected collaborators may be offered access to the **private development repository** after appropriate confidentiality, intellectual-property and collaboration terms are agreed. Access is permission to work on the agreed scope, **not a transfer of ownership or a public software license**.
+Screenshots and design previews on this page are used to explain the **authoring workflow**. They should not be taken as promises of completed gameplay, graphics fidelity, or deployment support.
 
-## Project boundaries
+## Collaboration
 
-The proposed **Docker Network Lab** is a separate network-simulation/testing project. It may initially be developed alongside the Studio in the private repository, but is intended to move into its own repository and development lifecycle. This showcase does not imply that the Network Lab is part of the Studio or a released feature.
+We welcome people interested in **small, understandable game systems**: Python developers, UI/UX contributors, designers of tile interactions, pixel artists, testers, and documentation writers.
 
-## Contact
+Especially interesting contributions include:
 
-**[hawktompa@gmail.com](mailto:hawktompa@gmail.com?subject=Butterfly%20Effect%20Studio%20-%20Collaboration)** — introduce yourself, the role that interests you, relevant examples and the level of involvement you have in mind.
+- simpler and more intuitive editor workflows;
+- new reusable rank-interaction examples;
+- practical 2D sprite-production techniques;
+- tests for stability, compatibility, and export behavior;
+- clear documentation and approachable examples.
 
-## Repository and rights
+**Development principles:** keep the system understandable, preserve working behavior, prefer editable data over unnecessary framework code, and avoid platform-specific dependencies when possible.
 
-This is a **public showcase only**. It deliberately contains no private Studio source code, unpublished game projects, credentials or development secrets. Concept illustrations are presented solely as project promotional visuals. No source-code license or permission to reuse project trademarks, designs or artwork is granted merely by viewing this repository. See [CONTRIBUTING.md](CONTRIBUTING.md) for the suggested onboarding process.
+For collaboration inquiries: **hawktompa@gmail.com**.
+
+---
+
+**Butterfly Effect Studio** · *Simple data. Reusable mechanics. Different games.*
