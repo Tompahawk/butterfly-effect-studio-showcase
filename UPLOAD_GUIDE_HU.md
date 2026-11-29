@@ -1,12 +1,21 @@
-# Showcase README telepítése
+# Feltöltési útmutató a Showcase repositoryhoz
 
-A ZIP tartalmát másold a Showcase repository gyökérkönyvtárába:
+A repository gyökerébe másold be:
 
-- README.md — felülírja a régi README-t
-- images/story-editor-preview.png — a Story Editor képernyőterve, a saját sprite-ok felhasználásával
-- images/architecture.svg — a meglévő fejlesztői repository architektúraábrája
-- images/original-sprite-samples.png — opcionális saját sprite minták, jelenleg nem szerepelnek a README-ben
+- `README.md`
+- `images/story-editor.png`
+- `images/scene-editor.png`
+- `images/test-game.png`
+- `images/hex-teaser.png`
 
-A README nem állítja, hogy a négy játékmód már futtatható. A Story Editor kép látványtervként van megjelölve. A web export jelenleg metaadat-orientált, ezt a leírás külön tisztázza.
+Javasolt GitHub-főoldali képfolyam:
 
-A Showcase nem tartalmazza a privát fejlesztői repository forráskódját.
+1. Hex teaser
+2. Story Editor
+3. Scene Editor
+4. Test Game
+
+Megjegyzés:
+- a képek közül a Story Editor, Scene Editor és Test Game a Studio működését mutatják,
+- a `hex-teaser.png` csak kedvcsináló technikai illusztráció,
+- ne kerüljön túl előre a farming / battlefield / example game imagery.
