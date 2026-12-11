@@ -1,34 +1,34 @@
-# Contributing and private development access
+# Contributing
 
-Thanks for your interest in Butterfly Effect Studio. This public showcase is for introductions and discussion; **it is not an open-source development repository**.
+Thanks for your interest in Butterfly Effect Studio.
 
-## How to start
+This repository is a **public showcase**, not the main source-development repository. Contributions therefore usually start with discussion rather than direct pull requests against every part of the project.
 
-Write to **[hawktompa@gmail.com](mailto:hawktompa@gmail.com?subject=Butterfly%20Effect%20Studio%20-%20Collaboration)** with a few lines about your interest (graphics, game content, Studio engineering, promotion/coordination), relevant examples and the sort of commitment that works for you. See [COLLABORATE.md](COLLABORATE.md) for specific opportunities.
+## Good first contribution areas
 
-## Before access or delivery
+- documentation fixes or clarifications
+- presentation improvements for the showcase
+- feedback on screenshots, diagrams and wording
+- small helper-tool improvements
+- issue reports about unclear architecture descriptions
 
-Private development access and substantial work are subject to a **separate written collaboration agreement**. The agreement should address:
+## Before larger technical work
 
-- scope of work, roles, review/acceptance and any deadlines or expenses;
-- confidentiality, security and permitted use of non-public source code and information;
-- permitted use, adaptation, integration, distribution and sublicensing of contributions (source code, graphics, content, designs and marketing material), with clearly identified pre-existing work;
-- third-party licenses, provenance and attribution, including any AI-generated assets;
-- whether work is unpaid or paid, and any separately negotiated *conditional* future revenue share;
-- termination, repository access removal, continuing use of accepted contributions, disputes and applicable law.
+For substantial Studio engineering or access to the main development repository, it is best to agree in advance on:
 
-This document **does not grant rights to the private code or make a payment commitment**. An invitation or repository access alone does not establish ownership, salary, royalties or a share in any future business. Avoid sharing confidential code, credentials or third-party copyrighted assets in public issues or email attachments without permission.
+- scope,
+- ownership and usage rights,
+- confidentiality where needed,
+- whether the work is exploratory, volunteer or separately compensated.
 
-## Project hygiene
+## Contribution principle
 
-- Keep private project files, tokens, credentials and unreleased builds out of the public showcase.
-- Work against specific tasks where possible; include tests and concise documentation for code changes.
-- Keep external art production separate from the Studio, delivering ready-to-use final spritesheets where needed.
-- Use permissioned materials; confirm origin and any use restrictions before integration.
-- Record authorship and acceptance of meaningful contributions without treating Git commit counts as a compensation formula.
+A useful contribution should make at least one of these better:
 
-## Related information
+- clarity,
+- correctness,
+- usability,
+- maintainability,
+- visual consistency.
 
-- [Overview](README.md)
-- [Detailed collaboration opportunities](COLLABORATE.md)
-- [Project and repository information](ABOUT.md)
+The project tries to grow through **small, understandable iterations** rather than oversized rewrites.

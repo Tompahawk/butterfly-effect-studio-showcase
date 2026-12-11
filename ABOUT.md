@@ -1,21 +1,45 @@
 # About this showcase
 
-**Suggested public repository name:** `butterfly-effect-studio-showcase`
+**Repository:** `butterfly-effect-studio-showcase`
 
-**Short description:** Butterfly Effect Studio — a modular hex-game authoring project, original concept art and an invitation to collaborate on games, tools and visuals.
+This is the public-facing showcase for Butterfly Effect Studio.
 
-**Topics:** `game-development`, `hex-grid`, `strategy-games`, `game-editor`, `python`, `pyside6`, `indie-game-dev`, `game-art`, `collaboration`
+It exists to:
 
-**Visibility:** Public showcase only. The actual Studio source and unpublished assets belong in a separate **private** development repository.
+- present the Studio clearly,
+- show real screenshots and asset samples,
+- document the current state without exposing the full private development workspace,
+- invite thoughtful collaboration.
 
-**Project status:** Actively developing Studio editor, rank-based game logic and a standalone web-export skeleton. A browser-playable runtime and commercial products are **not yet delivered**. Promotional images in this repository are concept art.
+## Positioning
 
-**Related but distinct project:** A Docker Compose topology/network simulation lab may initially share private development space but will later be moved to its own repository; do not present it as a released Studio feature.
+Butterfly Effect Studio is a **hex-grid authoring environment**, not a finished commercial game and not a promise of a universal plugin platform.
 
-**Contact:** [hawktompa@gmail.com](mailto:hawktompa@gmail.com)
+The project currently demonstrates:
 
-**Before publishing:** Confirm that the email and concept images may be made public, that all references match current project status, and that the collaboration wording has been reviewed for the maintainer's jurisdiction.
+- a working Python/PySide6 Studio,
+- map editing across multiple scene contexts,
+- a native six-rank visual/rule model,
+- growing support for behavior-marked scenes,
+- an architectural direction toward independent rule modules and data skins.
 
-## Technical documentation
+Some ideas described in this repository are **implemented**, others are **proposed direction**. The documentation aims to separate those two clearly.
 
-The public, consolidated [Technical Game Development Guide](docs/TECHNICAL_GAME_DEVELOPMENT_GUIDE.md) describes source-code architecture and planned extension points without publishing the private source repository. A downloadable edition is available from the [showcase README](README.md#technical-game-development-guide).
+## Public vs. private material
+
+This showcase may include:
+
+- selected screenshots,
+- public documentation,
+- safe excerpts of the graphics pipeline,
+- small helper tools such as the sprite composer.
+
+The main development repository, internal experiments and unpublished production material remain separate.
+
+## Contact
+
+If public collaboration is desired, contact details can be added or updated by the maintainer.
+
+## Learning resources
+
+This public repository also hosts an illustrated **Hungarian project textbook** (review edition), an earlier **English technical guide**, example spritesheets and the standalone Sprite Composer. See [Learning and downloads](docs/LEARNING_AND_DOWNLOADS.md).

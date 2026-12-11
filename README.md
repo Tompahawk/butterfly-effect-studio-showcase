@@ -1,187 +1,131 @@
-# Butterfly Effect Studio
+# 🦋 Butterfly Effect Studio
 
-**Build games, not just one game.**
+**An open-sided environment for designing hex-grid games.**
 
-Butterfly Effect Studio is a lightweight, Python-based creation environment for hex-tile games. It focuses on simple data, reusable mechanics, editable scenes, and rapid experimentation — not on building one fixed game.
+Butterfly Effect Studio is a Python/PySide6 desktop authoring environment for **building, testing and iterating** on hex-grid scenes and turn-based gameplay ideas. It can stay small — a map, a few tiles and one simple rule — or become the shared workspace for richer experiments.
 
-The project is built around a deliberately simple stack:
+This showcase repository is the **public presentation** of the project. It is meant to show the Studio’s current state, its asset workflow and its architectural direction without overselling unfinished parts.
 
-- **Python code**
-- **JSON and text-based data files**
-- **2D sprite graphics and spritesheets**
-- **desktop Studio tools**
-- **web export as a product direction**
+> **Current baseline:** Iteration 34 (December 2026). [Download the illustrated project textbook](downloads/Butterfly_Effect_Project_Textbook_HU.pdf) · [Browse learning resources](docs/LEARNING_AND_DOWNLOADS.md).
 
-The goal is to stay understandable, flexible, and easy to extend.
+![Current Studio screenshot](images/studio-iter34-overview.png)
 
----
+## What the Studio already offers
 
-## A small teaser: hex tiles, sprites, rules
+| Area | Current state |
+| --- | --- |
+| **Project / Story workspace** | Create projects, organize scenes, edit scene metadata and switch quickly into map editing or testing. |
+| **Hex-map editing** | Edit **Ground** and **Object** layers independently, use brush-like placement and inspect scenes visually. |
+| **Behavior layer** | Add scene-specific markers such as `start`, `exit`, `encounter` and `event` without changing the tile graphics underneath. |
+| **Rank-based graphics** | One tile type can provide six visual states. In native Butterfly Effect scenes these ranks are calculated; in non-Butterfly scenes they can be painted directly. |
+| **Graphics pipeline** | Use shared spritesheets, a consistent tile-art contract and an optional external sprite-composer helper. |
+| **Test Game / Game Master** | Test scenes, inspect rule flow, and read a human-readable trace/report prototype. |
+| **Validation / packaging** | Run tests, validate data and export source projects or a metadata-only web catalog. |
 
-![Butterfly Effect Studio teaser](images/hex-teaser.png)
+## A few current strengths
 
-This illustration is meant as a restrained technical teaser. It highlights the core building blocks of the project — **hex grids, tile graphics, sprite progression, and editor tooling** — without implying a finished single-game product.
+### 1. A growing but still understandable editor
 
----
+The Studio is becoming more capable without collapsing under its own complexity. Project-level editing, scene editing, testing and export remain separate enough that new features are usually **integration work**, not a full redesign.
 
-## What the Studio is about
+### 2. Reusable graphics
 
-Butterfly Effect Studio is not a farming game, a city builder, or a battlefield game by itself.
+Sprites are treated as reusable resources. A single tile type can have six rank-linked visuals, and those visuals can serve different scene contexts.
 
-Instead, it is a **shared framework and editor workflow** for building multiple kinds of tile-based experiences with a common ruleset philosophy:
+- In a **native Butterfly Effect** scene, ranks are calculated by the rule.
+- In a **painted** scene, ranks can become direct visual variation.
 
-- reusable tile definitions
-- rank-based interactions
-- editable scenes
-- testable gameplay loops
-- simple exportable project structure
+### 3. Room for independent gameplay thinking
 
-Possible directions include:
+The architecture is moving toward a model where **rule modules** and their own **data skins** can evolve outside the Studio core. That direction is real and important, but it is still partly architectural rather than fully implemented.
 
-- nature / exploration
-- farming and growth systems
-- city building and adjacency scoring
-- battlefield-style unit interactions
+See [docs/EXTENSION_MODEL.md](docs/EXTENSION_MODEL.md).
 
-These are **examples of what the Studio can support**, not separate promises of finished standalone games.
+## Current Studio view
 
----
+The screenshot above is a real Studio state from the current development line. It shows the project’s practical character better than a polished promo image: the tool is already useful, even while some workspaces are still evolving.
 
-## Studio workflow
+## Real sprites from the project
 
-The Studio is organized around a clear authoring loop:
+The project already has a growing internal asset base. Here are two real example sheets from the Studio package.
 
-**Define → Build → Test → Export**
+### Terrain example
 
-### 1. Story Editor
+![Forest spritesheet](images/spritesheet-forest.png)
 
-![Story Editor](images/story-editor.png)
+### Unit example
 
-The Story Editor is the high-level planning workspace.
+![Knight player spritesheet](images/spritesheet-knight-player.png)
 
-Here you can:
+These are not mockups. They are actual project spritesheets following the current visual contract.
 
-- choose and order scenes
-- define scene metadata
-- set gameplay mode intentions
-- edit starting conditions such as budget or other scene-start values
-- define transitions and next-scene flow
+## Optional sprite composer helper
 
-This is where the project structure becomes visible at a glance.
+The public showcase now includes a tiny standalone helper under [`tools/sprite_composer/`](tools/sprite_composer/).
 
-### 2. Scene Editor
+It is **not** the Studio runtime and **not** a mandatory authoring tool. Its purpose is simple:
 
-![Scene Editor](images/scene-editor.png)
+- take one fixed hex background,
+- place numbered transparent foreground frames on top,
+- output one finished spritesheet.
 
-The Scene Editor is where the map and tile setup are built.
+This supports a lightweight art pipeline in which the graphics can be created in any external tool and assembled into the format expected by the Studio.
 
-It provides a practical workspace for:
+See [tools/sprite_composer/README.md](tools/sprite_composer/README.md).
 
-- editing hex maps
-- placing tiles and objects
-- inspecting tile ranks
-- browsing the Tile Library
-- working with the project’s own sprite assets
+## What this project is aiming for
 
-The system is deliberately based on **2D sprites and simple scene files**, not on a full 3D engine.
+Butterfly Effect Studio is not presented here as a finished all-purpose engine. It is better described as an **open-sided environment**:
 
-### 3. Test Game
+- with the right integration, it can support surprisingly rich game ideas;
+- with a modest scope, it can also remain a simple game tool.
 
-![Test Game](images/test-game.png)
+That balance matters to the project. The goal is not to promise everything, but to keep the core flexible enough that different ideas can plug into it over time.
 
-The Test Game makes the current scene playable inside the Studio.
+## Learn, experiment, contribute
 
-This is important because the project is designed for **fast iteration**:
+The project includes **free-to-download learning material** alongside the editor showcase. Start with the visuals, try the optional sprite composer, or read how the architecture and design decisions developed over time.
 
-- edit a scene
-- test the current rules
-- inspect interactions
-- adjust the content again
+| Resource | What it offers |
+| --- | --- |
+| 📖 **[Butterfly Effect — From Dice to a Runnable Game](downloads/Butterfly_Effect_Project_Textbook_HU.pdf)** | 71-page **Hungarian** illustrated project textbook (review edition). A design-led introduction to hex-grid systems, sprites, rendering, Game Master ideas and the Studio's development journey. |
+| 🛠️ **[Technical Game Development Guide (PDF)](downloads/Technical_Game_Development_Guide.pdf)** | **English** technical guide for developers. Written for an earlier implementation baseline; useful as background, not the current Iteration 34 API contract. |
+| 🧩 **[Sprite Composer](tools/sprite_composer/README.md)** | Small, standalone Python/Pillow helper for combining numbered transparent frames with a common hex background. |
+| 🗺️ **[Current feature status](docs/SHOWCASE.md)** | What already works, what is a prototype, and what remains a design direction. |
+| 🔌 **[Extension model](docs/EXTENSION_MODEL.md)** | The one-way dependency principle and the proposed rule-module / `data_skin` model. |
 
-Current and evolving ideas include builder-style testing, battlefield testing, and additional scene-specific gameplay modes.
+See the [learning and downloads index](docs/LEARNING_AND_DOWNLOADS.md) for a suggested reading path and all downloadable files.
 
----
+## Extend without rebuilding the world
 
-## Technical philosophy
+The long-term value of the Studio is in **integration boundaries**: scene data, graphics and general editor tools should not have to change whenever a new game-specific idea appears.
 
-Butterfly Effect Studio intentionally avoids unnecessary complexity.
+The native Butterfly Effect rank engine can already be enabled or omitted at scene level; Behavior Layer markers separate special map locations from their eventual game logic; the Game Master inbox and trace demonstrate a small reporting/notification surface.
 
-### Core principles
+The intended next step is independently developed **rule packages** with package-owned **data skins** (such as RPG profiles, items or encounter catalogs). The Studio would only need a generic attachment point and a stable contract. **Third-party loading, a finalized `data_skin` property and hot replacement are goals, not current delivered features.**
 
-- **Simple data** instead of heavy custom formats
-- **Simple rules** instead of overly specialized engines
-- **Shared behavior** across different game variants
-- **Different views** on the same underlying content
-- **No unnecessary platform lock-in**
+That separation should make it possible to build a simple game with few dependencies or to assemble richer sets of components as they become available. For now, this is a project inviting experimentation and collaboration, not a finished all-purpose engine.
 
-In practical terms, that means:
+## More documentation
 
-- no real 3D engine
-- no mandatory platform-specific launcher flow
-- no oversized dependency chain
-- no hard separation between “one game” and “another game” when the same shared mechanics can support both
+- [Graphics and rendering notes](docs/06-graphics-and-rendering.md)
+- [Architecture and development principles](docs/09-architecture-and-development.md)
+- [Technical guide (historical development baseline)](docs/TECHNICAL_GAME_DEVELOPMENT_GUIDE.md)
+- [Collaboration notes](COLLABORATE.md)
 
-A central design idea is:
+## Related repositories
 
-> Render what is available. Report what is missing. Never block gameplay because artwork is incomplete.
-
----
-
-## Current direction
-
-The project currently combines:
-
-- a **Python desktop Studio**
-- editable **scene and tile definitions**
-- a **rank-based interaction model**
-- a **Tile Library and custom tile workflow**
-- **Test Game** iteration support
-- **web export direction** as part of the long-term product goal
-
-Some UI images in this repository are **design-oriented previews / mockups** used to communicate the product direction more clearly. They are intended to reflect the actual Studio philosophy and asset language, but not every visible detail should be read as a fully finished feature.
-
----
-
-## Why this repository exists
-
-This showcase repository exists to present the Studio in a way that is easier to understand than raw source code alone.
-
-It is meant to help:
-
-- explain the project vision
-- show the editor workflow
-- document the technical direction
-- make collaboration easier
-
-The private development repository remains the main implementation workspace.
-
----
+- **Public showcase:** this repository
+- **Private / development source repository:** maintained separately by the project owner
 
 ## Collaboration
 
-If you are interested in the project, collaboration is welcome — especially around:
+If you are interested in the project, the most useful contributions currently include:
 
-- Python tooling
-- scene and rules design
-- lightweight web presentation/export
-- sprite and asset production workflows
-- editor usability and simplification
+- Python / PySide6 Studio engineering
+- editor usability improvements
+- spritesheet production and graphics workflow support
+- example scene and rule design
+- documentation and testing
 
-For collaboration or questions, you can provide your preferred contact details in this section of the repository.
-
----
-
-## Summary
-
-Butterfly Effect Studio is best understood as a **small, flexible game creation environment** for hex-tile projects.
-
-It is not trying to be a general-purpose AAA engine.
-It is trying to stay:
-
-- understandable
-- hackable
-- data-driven
-- visually testable
-- easy to grow in small iterations
-
-**Build games, not just one game.**
+See [COLLABORATE.md](COLLABORATE.md) and [CONTRIBUTING.md](CONTRIBUTING.md).

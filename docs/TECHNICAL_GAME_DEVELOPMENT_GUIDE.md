@@ -1,3 +1,7 @@
+> **Documentation version:** This English guide describes an earlier engineering milestone. See [current Iteration 34 features](SHOWCASE.md) and [extension direction](EXTENSION_MODEL.md) for the latest public status.
+
+> **Current note:** This guide remains useful as a broad technical onboarding document, but the most up-to-date public overview of the current Studio state is now split across [`SHOWCASE.md`](SHOWCASE.md), [`EXTENSION_MODEL.md`](EXTENSION_MODEL.md), [`06-graphics-and-rendering.md`](06-graphics-and-rendering.md) and [`09-architecture-and-development.md`](09-architecture-and-development.md). When this guide and those pages differ, prefer the newer pages for Iteration 34 status wording.
+
 # Technical Game Development Guide
 
 **Butterfly Effect Studio · Engineering and source-code onboarding**  
